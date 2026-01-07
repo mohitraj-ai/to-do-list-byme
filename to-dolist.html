@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple To-Do</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      height: 100vh;
+      background: #f0f0f0;
+      margin: 0;
+      align-items: center;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    input {
+      width: 65%;
+      padding: 8px;
+    }
+
+    button#add {
+      padding: 8px 12px;
+      cursor: pointer;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .checked {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .del {
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h3>To-Do List</h3>
+    <div>
+      <input type="text" id="input" placeholder="Task...">
+      <button id="add" onclick="newElement()">Add</button>
+    </div>
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("input");
+    const list = document.getElementById("list");
+
+    function newElement() {
+      if (input.value === '') return alert("Write something!");
+
+      let li = document.createElement("li");
+      li.innerHTML = `${input.value} <button class="del">X</button>`;
+      list.appendChild(li);
+      input.value = "";
+    }
+
+    list.addEventListener('click', function (e) {
+      if (e.target.tagName === 'LI') e.target.classList.toggle('checked');
+      if (e.target.className === 'del') e.target.parentElement.remove();
+    });
+
+    input.addEventListener("keypress", function (event) {
+      if (event.key === "Enter") newElement();
+    });
+  </script>
+
+</body>
+
+</html>
